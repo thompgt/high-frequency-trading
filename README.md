@@ -9,7 +9,6 @@ on any machine with a compiler.
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
 ---
 
@@ -105,8 +104,6 @@ pinning, so they measure this code, not a trading system.
 - ASan / UBSan / TSan builds, plus a `hardened` configuration (UBSan trap mode +
   `_GLIBCXX_DEBUG` + `_GLIBCXX_ASSERTIONS` + stack protector) that needs no
   sanitizer runtime and therefore also works on MinGW.
-- GitHub Actions matrix CI that builds the engine on Linux and Windows, plus a
-  strict `-Werror` Makefile build.
 - Multi-stage Docker builds that run the unit tests during the image build, drop
   to a non-root user, and set `STOPSIGNAL SIGTERM` so the engine can checkpoint.
 
@@ -214,7 +211,6 @@ tests/              pytest suite for the Python pipeline (yfinance mocked)
 scripts/            build_demo_notebook.py — generates + executes the notebook
 notebooks/          demo.ipynb, committed with real outputs
 monitoring/         docker-compose Prometheus + Grafana, provisioned from files
-.github/workflows/  CI: CMake and Makefile builds
 RUNBOOK.md          operations: halts, crash recovery, metrics to alarm on
 ```
 
