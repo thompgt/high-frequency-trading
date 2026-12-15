@@ -105,10 +105,8 @@ pinning, so they measure this code, not a trading system.
 - ASan / UBSan / TSan builds, plus a `hardened` configuration (UBSan trap mode +
   `_GLIBCXX_DEBUG` + `_GLIBCXX_ASSERTIONS` + stack protector) that needs no
   sanitizer runtime and therefore also works on MinGW.
-- GitHub Actions matrix CI across Linux and Windows that asserts *operational*
-  behaviour end to end: a gapped feed halts, an unclean restart is refused with
-  exit code 6, an orphan order at the venue blocks startup, and a replay
-  reproduces identical trading results.
+- GitHub Actions matrix CI that builds the engine on Linux and Windows, plus a
+  strict `-Werror` Makefile build.
 - Multi-stage Docker builds that run the unit tests during the image build, drop
   to a non-root user, and set `STOPSIGNAL SIGTERM` so the engine can checkpoint.
 
@@ -216,7 +214,7 @@ tests/              pytest suite for the Python pipeline (yfinance mocked)
 scripts/            build_demo_notebook.py — generates + executes the notebook
 notebooks/          demo.ipynb, committed with real outputs
 monitoring/         docker-compose Prometheus + Grafana, provisioned from files
-.github/workflows/  CI: builds, sanitizers, and end-to-end behaviour assertions
+.github/workflows/  CI: CMake and Makefile builds
 RUNBOOK.md          operations: halts, crash recovery, metrics to alarm on
 ```
 
